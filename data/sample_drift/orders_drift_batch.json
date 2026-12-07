@@ -1,0 +1,27 @@
+[
+  {
+    "order_id": "ORD-DRIFT-001",
+    "customer_id": "CUST-001",
+    "product_id": "PROD-101",
+    "order_date": "2026-11-10",
+    "quantity": 5,
+    "unit_price": 1250,
+    "discount": 0.1,
+    "payment_method": "Crypto",
+    "affiliate_partner_id": "AFFIL-NINJA-99",
+    "custom_tax_code": "VAT-EU-2026",
+    "crypto_wallet_hash": "0x71C...4f98"
+  },
+  {
+    "order_id": "ORD-DRIFT-002",
+    "customer_id": "CUST-004",
+    "product_id": "PROD-105",
+    "order_date": "2026-11-10",
+    "quantity": 2,
+    "unit_price": 2400,
+    "discount": 0.05,
+    "payment_method": "Credit Card",
+    "affiliate_partner_id": "AFFIL-DIRECT-01",
+    "custom_tax_code": "STATE-CA-08"
+  }
+]

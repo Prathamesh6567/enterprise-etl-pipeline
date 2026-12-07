@@ -1,0 +1,13 @@
+customer_id,name,email,country,tier,loyalty_points,created_at
+CUST-001,Acme Corporation,customer001@example.com,USA,Platinum,1540,2025-01-15
+CUST-002,Globex Logistics,customer002@example.com,UK,Gold,820,2025-02-10
+CUST-003,Soylent Health,customer003@example.com,Germany,Silver,340,2025-03-01
+CUST-004,Initech Systems,customer004@example.com,USA,Platinum,2100,2025-01-20
+CUST-005,Umbrella Pharma,customer005@example.com,Japan,Gold,950,2025-04-12
+CUST-006,Stark Energy,customer006@example.com,USA,Platinum,5400,2025-01-05
+CUST-007,Wayne Enterprises,customer007@example.com,USA,Platinum,4900,2025-01-08
+CUST-008,Cyberdyne AI,customer008@example.com,Singapore,Silver,410,2025-05-18
+CUST-009,Massive Dynamic,customer009@example.com,Canada,Gold,790,2025-02-28
+CUST-010,Hooli Cloud,customer010@example.com,USA,Silver,280,2025-06-01
+CUST-ERR-1,X,corrupt-email-no-domain,USA,,50,2025-06-10
+CUST-ERR-2,Negative Points Corp,customer-error@example.com,USA,,-500,2025-06-11

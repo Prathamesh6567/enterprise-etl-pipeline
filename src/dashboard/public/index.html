@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise ETL & Data Warehouse Observability</title>
+  <!-- Chart.js for BI & Performance Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- TOP HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-network-wired"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">Enterprise ETL & Data Warehouse Hub</h1>
+          <p class="brand-subtitle">Automated, Resilient & Scalable Analytics Engine</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-pill" id="pipelineStatusPill">
+          <span class="status-dot online"></span>
+          <span id="pipelineStatusText">Pipeline Idle</span>
+        </div>
+        <button class="btn btn-secondary" id="toggleSchedulerBtn">
+          <i class="fa-solid fa-clock"></i> <span id="schedulerBtnText">Enable Auto-Scheduler</span>
+        </button>
+        <button class="btn btn-success" id="openIngestBtn" title="Upload or paste custom records for the pipeline to extract">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Ingest / Provide Data
+        </button>
+        <button class="btn btn-warning" id="triggerDriftBtn" title="Simulate upstream unannounced schema change">
+          <i class="fa-solid fa-shuffle"></i> Test Schema Drift
+        </button>
+        <button class="btn btn-primary" id="triggerRunBtn">
+          <i class="fa-solid fa-play"></i> Trigger Pipeline Run
+        </button>
+      </div>
+    </header>
+
+    <!-- LIVE METRICS BANNER -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Warehouse Net Revenue</span>
+          <i class="fa-solid fa-dollar-sign metric-icon green"></i>
+        </div>
+        <div class="metric-value" id="valNetRevenue">$0.00</div>
+        <div class="metric-sub" id="valGrossDisc">Gross: $0 | Discounts: $0</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Data Quality Score</span>
+          <i class="fa-solid fa-shield-halved metric-icon blue"></i>
+        </div>
+        <div class="metric-value" id="valQualityScore">100.0%</div>
+        <div class="metric-sub" id="valLoadedCount">0 valid records loaded</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Pipeline Throughput</span>
+          <i class="fa-solid fa-bolt metric-icon yellow"></i>
+        </div>
+        <div class="metric-value" id="valThroughput">0 rec/s</div>
+        <div class="metric-sub" id="valAvgDuration">Avg Latency: 0 ms</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Quarantined (DLQ)</span>
+          <i class="fa-solid fa-triangle-exclamation metric-icon red"></i>
+        </div>
+        <div class="metric-value text-red" id="valQuarantined">0</div>
+        <div class="metric-sub">Isolated bad source records</div>
+      </div>
+    </div>
+
+    <!-- MAIN ANALYTICS & BI VISUALIZATIONS -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">
+            <i class="fa-solid fa-chart-line"></i> Downstream Analytics Mart: Daily Net Revenue
+          </div>
+          <span class="badge badge-purple">OLAP Aggregation</span>
+        </div>
+        <div class="chart-body">
+          <canvas id="revenueTrendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">
+            <i class="fa-solid fa-chart-pie"></i> Category Performance & Revenue Share
+          </div>
+          <span class="badge badge-cyan">Dimensional Slice</span>
+        </div>
+        <div class="chart-body">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS CONTROLLER -->
+    <div class="panel">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="tabHistory">
+          <i class="fa-solid fa-timeline"></i> Pipeline Execution History
+        </button>
+        <button class="tab-btn" data-tab="tabIngest">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Data Ingestion Portal
+        </button>
+        <button class="tab-btn" data-tab="tabDlq">
+          <i class="fa-solid fa-box-archive"></i> Dead Letter Queue (DLQ)
+        </button>
+        <button class="tab-btn" data-tab="tabAlerts">
+          <i class="fa-solid fa-bell"></i> Alerts & Anomalies
+        </button>
+        <button class="tab-btn" data-tab="tabCustomers">
+          <i class="fa-solid fa-building"></i> Top Enterprise Accounts
+        </button>
+        <button class="tab-btn" data-tab="tabWarehouse">
+          <i class="fa-solid fa-database"></i> Star Schema Inspector
+        </button>
+      </div>
+
+      <!-- TAB 1: HISTORY -->
+      <div class="tab-content active" id="tabHistory">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Timestamp</th>
+                <th>Status</th>
+                <th>Processed</th>
+                <th>Loaded</th>
+                <th>Quarantined</th>
+                <th>Duration</th>
+                <th>Throughput</th>
+                <th>Quality Score</th>
+                <th>Schema Drift</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr><td colspan="10" class="text-center">Loading run history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: DATA INGESTION PORTAL -->
+      <div class="tab-content" id="tabIngest">
+        <div class="ingest-header-banner">
+          <div>
+            <h3><i class="fa-solid fa-cloud-arrow-up text-cyan"></i> Custom Data Ingestion & Extraction Portal</h3>
+            <p>Provide or upload custom enterprise datasets (JSON or CSV). The pipeline will extract, validate against schema contracts, quarantine bad rows to DLQ, parallel-transform, and load them into the warehouse in real time.</p>
+          </div>
+        </div>
+
+        <div class="ingest-grid">
+          <!-- LEFT CARD: CONFIG & UPLOAD & PRESETS -->
+          <div class="ingest-card">
+            <h4><i class="fa-solid fa-sliders"></i> Ingestion Source & Templates</h4>
+            
+            <div class="form-group">
+              <label for="ingestSourceType"><i class="fa-solid fa-database"></i> Target Dataset Type:</label>
+              <select id="ingestSourceType" class="form-control">
+                <option value="orders">Orders / Transaction Logs (orders)</option>
+                <option value="customers">Customers / CRM Records (customers)</option>
+                <option value="products">Product Catalog (products)</option>
+                <option value="auto">Auto-Detect Schema</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-file-arrow-up"></i> Upload File (JSON or CSV):</label>
+              <div class="file-dropzone" id="fileDropzone">
+                <i class="fa-solid fa-file-csv dropzone-icon"></i>
+                <div class="dropzone-text">Click to choose or drag & drop a <code>.json</code> or <code>.csv</code> file</div>
+                <input type="file" id="ingestFileInput" accept=".json,.csv,.txt" style="display:none;">
+                <div id="fileUploadStatus" class="file-status"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-wand-magic-sparkles"></i> Or Load Quick Test Presets:</label>
+              <div class="template-chips">
+                <button type="button" class="btn btn-sm btn-secondary chip-btn" data-preset="valid-orders">
+                  <i class="fa-solid fa-check text-green"></i> Clean Orders Batch
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary chip-btn" data-preset="corrupt-orders">
+                  <i class="fa-solid fa-triangle-exclamation text-red"></i> Corrupt Orders (Test DLQ)
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary chip-btn" data-preset="drift-orders">
+                  <i class="fa-solid fa-shuffle text-yellow"></i> Schema Drift Batch
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary chip-btn" data-preset="csv-orders">
+                  <i class="fa-solid fa-file-lines text-cyan"></i> CSV Orders Format
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary chip-btn" data-preset="new-customer">
+                  <i class="fa-solid fa-user-plus text-purple"></i> New Customer Record
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT CARD: RAW DATA EDITOR -->
+          <div class="ingest-card">
+            <div class="editor-header">
+              <h4><i class="fa-solid fa-code"></i> Raw Data Payload</h4>
+              <span id="editorStats" class="badge badge-purple">0 records detected</span>
+            </div>
+            
+            <textarea id="ingestDataEditor" class="ingest-editor" placeholder='Paste your raw JSON array or CSV text here... Example:
+[
+  {
+    "order_id": "ORD-CUSTOM-001",
+    "customer_id": "CUST-001",
+    "product_id": "PROD-101",
+    "order_date": "2026-11-18",
+    "quantity": 3,
+    "unit_price": 1250,
+    "discount": 0.1
+  }
+]'></textarea>
+
+            <div class="editor-actions">
+              <button class="btn btn-secondary btn-sm" id="clearEditorBtn">
+                <i class="fa-solid fa-eraser"></i> Clear Editor
+              </button>
+              <button class="btn btn-success" id="submitIngestBtn">
+                <i class="fa-solid fa-bolt"></i> Extract & Ingest into Pipeline
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INGESTION RESULT REPORT -->
+        <div class="ingest-result-card" id="ingestResultCard" style="display:none;">
+          <div class="result-header">
+            <div id="resultStatusPill" class="badge badge-green">INGESTION COMPLETE</div>
+            <div id="resultTimestamp" style="font-size:12px; color:var(--text-secondary);"></div>
+          </div>
+          <div class="result-metrics-grid">
+            <div class="result-stat">
+              <span class="result-label">Extracted from Payload</span>
+              <strong id="resExtracted" class="result-num">0</strong>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">Loaded to Warehouse</span>
+              <strong id="resLoaded" class="result-num text-green">0</strong>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">Quarantined to DLQ</span>
+              <strong id="resQuarantined" class="result-num text-red">0</strong>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">Pipeline Run Duration</span>
+              <strong id="resDuration" class="result-num text-cyan">0 ms</strong>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">Schema Drift Status</span>
+              <strong id="resDrift" class="result-num">None</strong>
+            </div>
+          </div>
+          <div class="result-footer">
+            <span id="resultSummaryMsg" style="font-size:13px; color:#d1d5db;"></span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" id="jumpToDlqBtn">
+                <i class="fa-solid fa-box-archive"></i> Inspect DLQ
+              </button>
+              <button class="btn btn-secondary btn-sm" id="jumpToHistoryBtn">
+                <i class="fa-solid fa-timeline"></i> View History
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DEAD LETTER QUEUE (DLQ) -->
+      <div class="tab-content" id="tabDlq">
+        <div class="dlq-toolbar">
+          <div>
+            <strong>Dead Letter Queue:</strong> Corrupted or non-conforming source records are quarantined here without interrupting pipeline execution.
+          </div>
+          <button class="btn btn-secondary btn-sm" id="clearDlqBtn">
+            <i class="fa-solid fa-trash-can"></i> Clear DLQ
+          </button>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>DLQ ID</th>
+                <th>Timestamp</th>
+                <th>Source</th>
+                <th>Violated Rule</th>
+                <th>Failure Reason</th>
+                <th>Raw Record Payload</th>
+              </tr>
+            </thead>
+            <tbody id="dlqTableBody">
+              <tr><td colspan="6" class="text-center">No quarantined records found. Pipeline clean!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: ALERTS -->
+      <div class="tab-content" id="tabAlerts">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Alert ID</th>
+                <th>Timestamp</th>
+                <th>Severity</th>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="alertsTableBody">
+              <tr><td colspan="6" class="text-center">No active alerts. All systems healthy.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: TOP CUSTOMERS -->
+      <div class="tab-content" id="tabCustomers">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Account Name</th>
+                <th>Tier</th>
+                <th>Country</th>
+                <th>Total Orders</th>
+                <th>Customer Lifetime Value (Net)</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody">
+              <tr><td colspan="6" class="text-center">Loading enterprise customer marts...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: WAREHOUSE SCHEMA -->
+      <div class="tab-content" id="tabWarehouse">
+        <div class="schema-layout">
+          <div class="schema-card">
+            <div class="schema-card-header">
+              <i class="fa-solid fa-table"></i> dim_customers (Dimension)
+            </div>
+            <div class="schema-stats" id="statDimCustomers">Rows: 0</div>
+            <p class="schema-desc">Stores customer master data with loyalty tiers, country codes, and SCD tracking.</p>
+          </div>
+
+          <div class="schema-card">
+            <div class="schema-card-header">
+              <i class="fa-solid fa-table"></i> dim_products (Dimension)
+            </div>
+            <div class="schema-stats" id="statDimProducts">Rows: 0</div>
+            <p class="schema-desc">Product catalog dimension with pricing tiers, stock levels, and categorical rollups.</p>
+          </div>
+
+          <div class="schema-card">
+            <div class="schema-card-header">
+              <i class="fa-solid fa-calendar-days"></i> dim_date (Dimension)
+            </div>
+            <div class="schema-stats" id="statDimDate">Rows: 0</div>
+            <p class="schema-desc">Conformed calendar date dimension enabling year, quarter, month, and weekend slicing.</p>
+          </div>
+
+          <div class="schema-card">
+            <div class="schema-card-header">
+              <i class="fa-solid fa-cubes"></i> fact_orders (Fact Table)
+            </div>
+            <div class="schema-stats" id="statFactOrders">Rows: 0</div>
+            <p class="schema-desc">Grain: 1 row per order line. Contains foreign keys to dimensions and numerical measures (Gross, Discount, Net Revenue).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

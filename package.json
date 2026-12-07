@@ -1,0 +1,27 @@
+{
+  "name": "enterprise-etl-pipeline",
+  "version": "1.0.0",
+  "description": "Reliable ETL Pipelines for Enterprise Analytics - Data Warehousing & Big Data Analytics",
+  "main": "src/orchestration/pipelineRunner.js",
+  "type": "commonjs",
+  "scripts": {
+    "generate-data": "node scripts/generateData.js",
+    "run-etl": "node scripts/runPipeline.js",
+    "dashboard": "node scripts/startDashboard.js",
+    "start": "node scripts/startDashboard.js",
+    "test": "node tests/pipeline.test.js",
+    "test:drift": "node tests/schemaDrift.test.js",
+    "test:perf": "node tests/performance.test.js"
+  },
+  "keywords": [
+    "etl",
+    "data-warehouse",
+    "star-schema",
+    "schema-drift",
+    "data-quality",
+    "dead-letter-queue",
+    "analytics"
+  ],
+  "author": "Enterprise Data Analytics Team",
+  "license": "MIT"
+}

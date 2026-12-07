@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product>
+    <product_id>PROD-101</product_id>
+    <product_name>Enterprise Cloud Server v4</product_name>
+    <category>Cloud Services</category>
+    <unit_price>1250</unit_price>
+    <stock_quantity>45</stock_quantity>
+    <created_at>2025-01-01</created_at>
+  </product>
+  <product>
+    <product_id>PROD-102</product_id>
+    <product_name>AI Analytics Suite License</product_name>
+    <category>Software</category>
+    <unit_price>850</unit_price>
+    <stock_quantity>999</stock_quantity>
+    <created_at>2025-01-01</created_at>
+  </product>
+  <product>
+    <product_id>PROD-103</product_id>
+    <product_name>Managed Kubernetes Cluster</product_name>
+    <category>Cloud Services</category>
+    <unit_price>600</unit_price>
+    <stock_quantity>120</stock_quantity>
+    <created_at>2025-01-10</created_at>
+  </product>
+  <product>
+    <product_id>PROD-104</product_id>
+    <product_name>High-Throughput Switch 48-Port</product_name>
+    <category>Networking</category>
+    <unit_price>450</unit_price>
+    <stock_quantity>60</stock_quantity>
+    <created_at>2025-02-01</created_at>
+  </product>
+  <product>
+    <product_id>PROD-105</product_id>
+    <product_name>NVMe SAN Array 32TB</product_name>
+    <category>Storage</category>
+    <unit_price>2400</unit_price>
+    <stock_quantity>25</stock_quantity>
+    <created_at>2025-01-15</created_at>
+  </product>
+  <product>
+    <product_id>PROD-106</product_id>
+    <product_name>Developer Workstation 64GB</product_name>
+    <category>Electronics</category>
+    <unit_price>1800</unit_price>
+    <stock_quantity>40</stock_quantity>
+    <created_at>2025-01-20</created_at>
+  </product>
+  <product>
+    <product_id>PROD-107</product_id>
+    <product_name>Zero-Trust Security Gateway</product_name>
+    <category>Software</category>
+    <unit_price>320</unit_price>
+    <stock_quantity>300</stock_quantity>
+    <created_at>2025-03-01</created_at>
+  </product>
+  <product>
+    <product_id>PROD-108</product_id>
+    <product_name>Fiber Optic Transceiver 100G</product_name>
+    <category>Networking</category>
+    <unit_price>180</unit_price>
+    <stock_quantity>250</stock_quantity>
+    <created_at>2025-03-15</created_at>
+  </product>
+  <product>
+    <product_id>PROD-ERR-1</product_id>
+    <product_name>Free Glitched Item</product_name>
+    <category>Software</category>
+    <unit_price>-99</unit_price>
+    <stock_quantity>10</stock_quantity>
+    <created_at>2025-03-20</created_at>
+  </product>
+</products>

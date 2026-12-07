@@ -1,0 +1,108 @@
+[
+  {
+    "customer_id": "CUST-001",
+    "name": "Acme Corporation",
+    "email": "customer001@example.com",
+    "country": "USA",
+    "tier": "Platinum",
+    "loyalty_points": 1540,
+    "created_at": "2025-01-15"
+  },
+  {
+    "customer_id": "CUST-002",
+    "name": "Globex Logistics",
+    "email": "customer002@example.com",
+    "country": "UK",
+    "tier": "Gold",
+    "loyalty_points": 820,
+    "created_at": "2025-02-10"
+  },
+  {
+    "customer_id": "CUST-003",
+    "name": "Soylent Health",
+    "email": "customer003@example.com",
+    "country": "Germany",
+    "tier": "Silver",
+    "loyalty_points": 340,
+    "created_at": "2025-03-01"
+  },
+  {
+    "customer_id": "CUST-004",
+    "name": "Initech Systems",
+    "email": "customer004@example.com",
+    "country": "USA",
+    "tier": "Platinum",
+    "loyalty_points": 2100,
+    "created_at": "2025-01-20"
+  },
+  {
+    "customer_id": "CUST-005",
+    "name": "Umbrella Pharma",
+    "email": "customer005@example.com",
+    "country": "Japan",
+    "tier": "Gold",
+    "loyalty_points": 950,
+    "created_at": "2025-04-12"
+  },
+  {
+    "customer_id": "CUST-006",
+    "name": "Stark Energy",
+    "email": "customer006@example.com",
+    "country": "USA",
+    "tier": "Platinum",
+    "loyalty_points": 5400,
+    "created_at": "2025-01-05"
+  },
+  {
+    "customer_id": "CUST-007",
+    "name": "Wayne Enterprises",
+    "email": "customer007@example.com",
+    "country": "USA",
+    "tier": "Platinum",
+    "loyalty_points": 4900,
+    "created_at": "2025-01-08"
+  },
+  {
+    "customer_id": "CUST-008",
+    "name": "Cyberdyne AI",
+    "email": "customer008@example.com",
+    "country": "Singapore",
+    "tier": "Silver",
+    "loyalty_points": 410,
+    "created_at": "2025-05-18"
+  },
+  {
+    "customer_id": "CUST-009",
+    "name": "Massive Dynamic",
+    "email": "customer009@example.com",
+    "country": "Canada",
+    "tier": "Gold",
+    "loyalty_points": 790,
+    "created_at": "2025-02-28"
+  },
+  {
+    "customer_id": "CUST-010",
+    "name": "Hooli Cloud",
+    "email": "customer010@example.com",
+    "country": "USA",
+    "tier": "Silver",
+    "loyalty_points": 280,
+    "created_at": "2025-06-01"
+  },
+  {
+    "customer_id": "CUST-ERR-1",
+    "name": "X",
+    "email": "corrupt-email-no-domain",
+    "country": "USA",
+    "loyalty_points": 50,
+    "created_at": "2025-06-10"
+  },
+  {
+    "customer_id": "CUST-ERR-2",
+    "name": "Negative Points Corp",
+    "email": "customer-error@example.com",
+    "country": "USA",
+    "loyalty_points": -500,
+    "created_at": "2025-06-11"
+  }
+]
